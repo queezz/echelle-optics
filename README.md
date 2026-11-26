@@ -5,6 +5,10 @@ Covers dispersion calculations, order tables, empirical detector geometry, and s
 
 Primary target: **LHD CMOS echelle** — Newport 46.1 gr/mm, Andor Zyla 5.5 sCMOS, f = 304.8 mm.
 
+The lab's echelles and cameras (the NIFS black echelle, the lens echelles up to the Raman
+echelle, Fujii's compact echelle; Andor and Hamamatsu cameras) are settings files with their
+sources and drawings: `load_instrument("raman")`, see *Instruments and Cameras* in the docs.
+
 **[Documentation](https://queezz.github.io/echelle-optics)**
 
 ---
