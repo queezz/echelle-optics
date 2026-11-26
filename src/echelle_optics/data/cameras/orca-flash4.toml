@@ -1,0 +1,32 @@
+# Hamamatsu ORCA-Flash4.0, first generation, C11440-22C: Camera Link only.
+
+schema = 1
+id = "orca-flash4"
+name = "Hamamatsu ORCA-Flash4.0"
+maker = "Hamamatsu"
+model = "C11440-22C"
+kind = "sCMOS"
+width_px = 2048
+height_px = 2048
+pixel_size_um = 6.5
+bit_depth = 16
+exposure_s = [0.003, 10.0]
+interfaces = ["Camera Link Full (Deca mode)"]  # its USB 3.0 socket is not used
+file_format = "HCImage TIFF"
+reader = "orca-flash"  # planned
+
+[[source]]
+cite = "Hamamatsu, C11440-22C instruction manual (Japanese), Ver. 1.2, 2012-03, document 93200300-02, pp. 15 and 35"
+gives = "Camera Link only, exposure 3 ms to 10 s"
+
+[[source]]
+cite = "Shinohara 2014, master's thesis, chapter 3"
+gives = "ORCA-Flash4.0, 2048 x 2048 pixels of 6.5 um, 16 bit (the unit is not named)"
+
+[[source]]
+cite = "TIFF Make/Model in the lab's triboluminescence frames, 2023-01-26 to 2023-02-02"
+gives = "the model string C11440-22C"
+
+[[open]]
+topic = "serial"
+text = "The serial number is not known; asset acquired 2013-04-01."

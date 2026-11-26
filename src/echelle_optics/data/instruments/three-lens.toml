@@ -1,0 +1,65 @@
+# Shinohara's three-lens camera-lens echelle (2014): the first lens echelle of the lab and the
+# predecessor of the Raman echelle. Possibly rebuilt into the two-lens echelle and then the
+# Raman echelle (see [[open]]).
+
+schema = 1
+id = "three-lens"
+name = "Three-lens camera-lens echelle"
+aliases = ["Shinohara 2014"]
+status = "not known to exist as built; its parts went on to the two-lens echelle"
+built_for = "visible lines of highly charged tungsten in LHD, two fibers at once"
+cameras = ["orca-flash4"]
+drawings = []
+
+[collimator]
+description = "CL1, Nikon Ai AF Nikkor ED 180 mm f/2.8D (IF), passed twice; CL2, the same lens, re-collimates after an intermediate focus"
+focal_length_mm = 180.0
+f_number = 2.8
+
+[imaging]
+description = "CL3, Nikon Ai AF Nikkor ED 180 mm f/2.8D (IF); the camera is tilted on it with six 0.5 mm washers"
+focal_length_mm = 180.0
+f_number = 2.8
+
+[echelle]
+description = "Newport echelle, grooves parallel to the plane of the optics, Littrow for the centre of the detector"
+grooves_per_mm = 52.67
+blaze_deg = 63.5
+ruled_mm = [46, 92]
+beams_in_plan_deg = 1.0  # epsilon about 0.5 deg
+
+[cross_disperser]
+description = "prism (S-TIH1, 30 deg, hypotenuse 58 mm, height 60 mm) and Newport transmission grating (100 grooves/mm, 52 x 52 mm, first order) in series; together they space the orders nearly evenly"
+kind = "prism + transmission grating"
+prism_glass = "S-TIH1"
+prism_apex_deg = 30.0
+grating_grooves_per_mm = 100.0
+
+[entrance]
+description = "fiber bundle (two 100 um fibers, 125 um apart) at a 25 um slit; right-angle prism mirror (10 x 10 mm) beside the axis; a slit of about 1 mm at the intermediate focus against stray light"
+slit_width_um = 25.0
+
+[orders]
+first = 48
+last = 81
+
+[performance]
+range_nm = [420.0, 715.0]
+instrument_width_nm = [0.02, 0.13]  # read from Fig. 27; stated as about 0.015-0.1 nm
+notes = "Continuous to 620 nm; six gaps of 0.3-3.9 nm between 637 and 706 nm. Th-Ar, a cubic per order, good to about 0.015 nm."
+
+[[source]]
+cite = "Shinohara 2014, master's thesis, chapter 3, Fig. 16 (p. 18), Fig. 17 (p. 19), Figs. 20, 22, 23, Fig. 27 (p. 27)"
+gives = "layout, parts, orders, range, instrument width, calibration"
+
+[[source]]
+cite = "Shinohara et al., Phys. Scr. 90 (2015) 125402"
+gives = "the published camera-lens echelle design"
+
+[[open]]
+topic = "camera"
+text = "The thesis names an ORCA-Flash4.0, 2048 x 2048, 6.5 um. Which of the lab's two units it was is not recorded; the first-generation C11440-22C (asset acquired 2013-04-01) fits the date."
+
+[[open]]
+topic = "identity"
+text = "Kamebuchi (2015) writes that his lenses, echelle and camera are the ones Shinohara used, so this instrument may have been rebuilt into the two-lens echelle and then the Raman echelle."

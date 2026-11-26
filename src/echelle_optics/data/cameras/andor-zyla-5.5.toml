@@ -1,0 +1,22 @@
+# Andor Zyla 5.5 sCMOS: the detector of the NIFS black echelle now.
+
+schema = 1
+id = "andor-zyla-5.5"
+name = "Andor Zyla 5.5"
+maker = "Andor"
+model = "Zyla 5.5"
+kind = "sCMOS"
+width_px = 2560
+height_px = 2160
+pixel_size_um = 6.5
+file_format = "Andor SIF"
+reader = "sif_parser"
+sif_detector_type = "ZYLA-5.5-CL10-S-S"
+
+[[source]]
+cite = "Ishihara et al. 2021"
+gives = "Zyla 5.5 on the NIFS black echelle"
+
+[[source]]
+cite = "DetectorType in the Andor SIF frames of the echelle_spectra examples"
+gives = "ZYLA-5.5-CL10-S-S, 2560 x 2160"

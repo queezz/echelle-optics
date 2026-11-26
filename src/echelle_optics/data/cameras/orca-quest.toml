@@ -1,0 +1,21 @@
+# Hamamatsu ORCA-Quest qCMOS, C15550-20UP: the camera of Fujii's compact echelle.
+
+schema = 1
+id = "orca-quest"
+name = "Hamamatsu ORCA-Quest"
+maker = "Hamamatsu"
+model = "C15550-20UP"
+kind = "qCMOS"
+width_px = 4096
+height_px = 2304
+pixel_size_um = 4.6
+file_format = "TIFF"
+reader = "tiff"
+
+[[source]]
+cite = "Niihama 2023, master's thesis, section 3.2; Hashizuka 2025, master's thesis, section 3.3"
+gives = "ORCA-Quest, 4096 x 2304 pixels of 4.6 um, on Fujii's echelle"
+
+[[source]]
+cite = "TIFF Make/Model C15550-20UP in the echelle_spectra example frames of 2022-09-27"
+gives = "the model string"

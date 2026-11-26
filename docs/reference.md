@@ -28,6 +28,14 @@ Instrument model and order table.
 
 ---
 
+## Instruments
+
+The lab's instruments and cameras, read from their settings files.
+
+::: echelle_optics.instruments
+
+---
+
 ## Geometry
 
 Empirical curved order traces.

@@ -29,6 +29,9 @@ theme:
         icon: material/weather-night
         name: Switch to dark mode
 
+hooks:
+  - tools/mkdocs_drawings.py
+
 plugins:
   - search
   - glightbox
@@ -80,6 +83,7 @@ nav:
       - Detector Geometry: guide/detector_geometry.md
       - Empirical Wavelengths: guide/empirical_wavelengths.md
       - Synthetic Images: guide/synthetic_images.md
+      - Instruments and Cameras: guide/instruments.md
       - Architecture: guide/architecture.md
   - Examples:
       - Overview: examples/index.md

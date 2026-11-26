@@ -1,0 +1,29 @@
+# Hamamatsu ORCA-Flash4.0 V2, C11440-22CU: the camera of the Raman echelle from 2023-12 to 2026-01.
+
+schema = 1
+id = "orca-flash4-v2"
+name = "Hamamatsu ORCA-Flash4.0 V2"
+maker = "Hamamatsu"
+model = "C11440-22CU"
+serial = "850258"
+kind = "sCMOS (FL-400)"
+width_px = 2048
+height_px = 2048
+pixel_size_um = 6.5
+bit_depth = 16
+dark_offset_counts = 100
+conversion_e_per_count = 0.48  # this camera's own property; the manual gives 0.46 typical
+read_noise_e = { standard_scan = 1.3, slow_scan = 0.9 }
+full_well_e = 30000
+exposure_s = [0.001, 10.0]  # 1 ms in standard scan, 3 ms in slow scan
+interfaces = ["USB 3.0", "Camera Link Full"]
+file_format = "HCImage TIFF (16-bit; tag 40092 holds the DCAM property dump), DCIMG"
+reader = "orca-flash"  # planned: a sif_parser-like reader in the orca-flash package
+
+[[source]]
+cite = "Hamamatsu, Digital Camera C11440-22CU/C11440-22CU01 Instruction manual, Ver. 1.3, 2014, document 95900301-03, section 14 (pp. 54-55)"
+gives = "sensor, pixels, offset, read noise, full well, exposure range, interfaces"
+
+[[source]]
+cite = "the camera's own TIFF Make/Model and DCAM properties in 195 frames of 2024-06-26 to 2025-12-13, and a DCIMG header of 2023-12-18 (orca-flash, docs/camera-identity.md)"
+gives = "model, serial, MONO16, conversion factor, offset"

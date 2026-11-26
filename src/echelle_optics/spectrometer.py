@@ -99,9 +99,12 @@ def lhd_cmos_echelle() -> EchelleSpectrometer:
 
     - Grating: Newport echelle, 46.1 gr/mm, blaze angle 32°, quasi-Littrow
     - Camera/collimator: f = 304.8 mm
-    - Detector: Andor Zyla 4.2 sCMOS, 2560 × 2160 px, 6.5 µm pixel pitch
+    - Detector: Andor Zyla 5.5 sCMOS, 2560 × 2160 px, 6.5 µm pixel pitch
     - Useful orders: ~30–58 (wavelength range ~370–720 nm)
     - Dispersion: ≈ 0.392 / m  nm/px
+
+    The same instrument, with its sources and open questions, is
+    ``load_instrument("nifs-black")``; its ``spectrometer()`` equals this one.
     """
     grating = EchelleGrating(grooves_per_mm=46.1, blaze_deg=32.0)
     detector = Detector(width_px=2560, height_px=2160, pixel_size_um=6.5)

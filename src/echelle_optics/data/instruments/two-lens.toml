@@ -1,0 +1,57 @@
+# Kamebuchi's two-lens camera-lens echelle (2015): half the size of the three-lens echelle,
+# with the slit on the collimating lens's axis. Fukuda (2020) used it for Raman scattering.
+
+schema = 1
+id = "two-lens"
+name = "Two-lens camera-lens echelle"
+aliases = ["Kamebuchi 2015"]
+status = "rebuilt into the Raman echelle"
+built_for = "tungsten lines in LHD; Raman with 532 nm excitation (Fukuda 2020)"
+cameras = ["orca-flash4"]
+drawings = []
+
+[collimator]
+description = "CL1, 180 mm f/2.8 (the lens Shinohara used); the entrance slit sits on its axis, right behind the lens"
+focal_length_mm = 180.0
+f_number = 2.8
+
+[imaging]
+description = "CL2, 180 mm f/2.8 (the same lens type)"
+focal_length_mm = 180.0
+f_number = 2.8
+
+[echelle]
+description = "the echelle of the three-lens echelle"
+grooves_per_mm = 52.67
+blaze_deg = 63.5
+beams_in_plan_deg = 21.8  # CL1-to-echelle against echelle-to-cross-disperser
+echelle_to_cross_disperser_mm = 103.0
+
+[cross_disperser]
+description = "the specification of the three-lens echelle: S-TIH1 30 deg prism and 100 grooves/mm transmission grating"
+kind = "prism + transmission grating"
+prism_glass = "S-TIH1"
+prism_apex_deg = 30.0
+grating_grooves_per_mm = 100.0
+
+[entrance]
+description = "slit on the axis of CL1; 100 um wide in Fukuda's Raman work"
+
+[orders]
+# not stated in either thesis
+
+[performance]
+instrument_width_nm = [0.02, 0.09]  # 0.02-0.06 nm at 430-700 nm, 0.09 nm at 740 nm, read from Fig. 19
+notes = "Fukuda 2020: 531.9-950.5 nm with gaps at the long end; throughput 0.12 at 532 nm and 0.16 at 633 nm against 0.19 expected."
+
+[[source]]
+cite = "Kamebuchi 2015, bachelor's thesis, section 2.3, Fig. 4 (p. 19), Figs. 19-20 (p. 29)"
+gives = "layout, 21.8 deg, 103 mm, instrument width against Shinohara's"
+
+[[source]]
+cite = "Fukuda 2020, bachelor's thesis"
+gives = "Raman use, slit 100 um, range and throughput"
+
+[[open]]
+topic = "orders"
+text = "Neither thesis states the orders or the design range."

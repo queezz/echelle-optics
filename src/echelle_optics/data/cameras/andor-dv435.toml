@@ -1,0 +1,19 @@
+# Andor DV435-BV back-illuminated CCD: the first detector of the NIFS black echelle (2012).
+
+schema = 1
+id = "andor-dv435"
+name = "Andor DV435-BV"
+maker = "Andor"
+model = "DV435-BV"
+kind = "CCD"
+width_px = 1024
+height_px = 1024
+pixel_size_um = 13.0
+bit_depth = 16
+cooling = "-25 C"
+file_format = "Andor SIF"
+reader = "sif_parser"
+
+[[source]]
+cite = "Tanaka 2012, master's thesis, section 2.2"
+gives = "model, 1024 x 1024 pixels of 13 um, 16 bit, cooled to -25 C, on a helicoid for focus"

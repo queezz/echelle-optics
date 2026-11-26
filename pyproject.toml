@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "echelle_optics"
-version = "0.1.0"
+version = "0.2.0"
 description = "Spectrometer optics, dispersion, and geometry utilities"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,6 +22,7 @@ dependencies = [
   "plotly>=5.20",
   "pandas>=2.2",
   "astropy>=6.0",
+  "tomli>=1.1; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
@@ -55,7 +56,12 @@ Issues = "https://github.com/queezz/echelle-optics/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-echelle_optics = ["data/*.txt"]
+echelle_optics = [
+  "data/*.txt",
+  "data/instruments/*.toml",
+  "data/cameras/*.toml",
+  "data/drawings/*.svg",
+]
 
 [tool.black]
 line-length = 100

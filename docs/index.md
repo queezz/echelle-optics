@@ -5,7 +5,7 @@ modeling. It covers diffraction physics, order tables, empirical detector geomet
 synthetic image generation.
 
 The package is designed for multiple instruments through an interchangeable profile
-system. **LHD CMOS** (Newport 46.1 gr/mm, Andor Zyla 4.2 sCMOS, 304.8 mm) is the
+system. **LHD CMOS** (Newport 46.1 gr/mm, Andor Zyla 5.5 sCMOS, 304.8 mm) is the
 first implemented profile.
 
 ---

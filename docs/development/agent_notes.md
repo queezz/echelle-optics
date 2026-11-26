@@ -16,7 +16,7 @@ modeling and calibration support**. It provides:
 4. Wavelength calibration primitives — mappings between pixel space and wavelength space
 5. Synthetic detector image generation — for algorithm development and calibration validation
 
-**LHD CMOS** (Newport 46.1 gr/mm, Andor Zyla 4.2, f = 304.8 mm) is the first implemented
+**LHD CMOS** (Newport 46.1 gr/mm, Andor Zyla 5.5, f = 304.8 mm) is the first implemented
 instrument profile. It is not the permanent target — the architecture is designed for
 multiple instruments sharing the same physics and rendering layers.
 
@@ -53,6 +53,13 @@ The package is profile-driven. An instrument profile is the combination of:
 The LHD CMOS profile is accessed via `lhd_cmos_echelle()` and
 `load_lhd_cmos_geometry()`. A different instrument would provide its own factory
 functions and calibration data, reusing all the same physics and rendering code.
+
+Since 0.2.0 the optical description of every lab instrument and camera is a settings
+file: `data/instruments/<id>.toml`, `data/cameras/<id>.toml`, drawings in
+`data/drawings/`, read by `instruments.py` (`load_instrument`, `load_camera`). Each
+number names its source; disagreements stay under `[[open]]`. Add or correct an
+instrument there, not as a new constant in code. Calibration data stays separate and
+dated. See [Instruments and Cameras](../guide/instruments.md).
 
 **Do not hardcode LHD CMOS assumptions into shared modules.** Any parameter that
 differs across instruments (groove count, pixel size, focal length, calibration file)
@@ -156,7 +163,7 @@ arc frame (real detector image)           [echelle_spectra]
 - Columns: diffraction orders 30–58
 - Values: integer y pixel of the order center
 - Date: 2024-03-05
-- Instrument: LHD CMOS echelle (Andor Zyla 4.2, Newport 46.1 gr/mm)
+- Instrument: LHD CMOS echelle (Andor Zyla 5.5, Newport 46.1 gr/mm)
 
 If the instrument is realigned or the detector is moved, measure a new calibration frame
 and add a new data file. Do not overwrite the existing file — old files document the
