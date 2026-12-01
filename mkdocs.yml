@@ -1,4 +1,4 @@
-site_name: echelle-optics
+site_name: Spectrometer designs and optics
 site_description: Spectrometer optics, dispersion, and geometry utilities
 repo_url: https://github.com/queezz/echelle-optics
 repo_name: queezz/echelle-optics
@@ -30,7 +30,7 @@ theme:
         name: Switch to dark mode
 
 hooks:
-  - tools/mkdocs_drawings.py
+  - tools/mkdocs_instruments.py
 
 plugins:
   - search
@@ -77,6 +77,10 @@ extra_css:
 
 nav:
   - Home: index.md
+  - Instruments:
+      - All designs: instruments/README.md
+      - Takumar 50 mm home spectrometer: instruments/takumar-50/README.md
+  - Releases: releases/README.md
   - Guide:
       - Getting Started: guide/getting_started.md
       - Echelle Physics: guide/echelle_physics.md

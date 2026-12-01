@@ -13,6 +13,8 @@ echelle_optics/
 ├── grating.py        ← EchelleGrating dataclass + diffraction math
 ├── detector.py       ← Detector dataclass (pixel grid metadata)
 ├── spectrometer.py   ← EchelleSpectrometer, order table, instrument factories
+├── single_order.py   ← fixed-arm reflection geometry and finite-pupil ray bundles
+├── instruments.py    ← sourced design and camera catalog, family-specific factories
 ├── geometry.py       ← empirical curved order traces
 ├── synthetic.py      ← 2D image renderer
 ├── color.py          ← wavelength → RGB
@@ -199,7 +201,7 @@ from echelle_optics import (
 | Full spectral extraction pipelines | `echelle_spectra` |
 | SpectroCube file production | `echelle_spectra` (using `spectrocube`) |
 | GUI visualization | `spectroview` |
-| Full optical raytrace | Out of scope — physics is Littrow approximation only |
+| Surface-by-surface lens raytrace | The current single-order model traces between ideal lens planes |
 | Flux / throughput model | Blaze efficiency, QE, atmospheric transmission — out of scope |
 
 See [Ecosystem](../development/ecosystem.md) for the full picture of how the packages

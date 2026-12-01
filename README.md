@@ -1,9 +1,18 @@
-# echelle_optics
+# Spectrometer designs and optics
 
-Lightweight Python toolkit for cross-dispersed echelle spectrometer modeling.
-Covers dispersion calculations, order tables, empirical detector geometry, and synthetic detector images.
+This repository collects spectrometer designs, their sources, and the calculations behind
+them. The Python package is `echelle_optics`.
 
-Primary target: **LHD CMOS echelle** — Newport 46.1 gr/mm, Andor Zyla 5.5 sCMOS, f = 304.8 mm.
+Browse the [instrument folders](instruments/README.md) and [dated design releases](releases/README.md).
+
+- **Home instruments.** The [Takumar 50 mm design study](instruments/takumar-50/README.md) compares
+  single-order reflection gratings, traces a fiber cone through two camera lenses, and
+  sizes a visible survey for a monochrome APS-C sensor.
+- **Lab echelles.** The [instrument catalog](docs/guide/instruments.md) includes the LHD
+  CMOS, lens echelles and Raman instrument. The toolkit calculates order tables, reads
+  measured detector geometry and renders synthetic frames.
+- **Other optical layouts.** Any family can have a sourced catalog record and drawings
+  before it has a numerical model. See the catalog's instructions for adding a design.
 
 The lab's echelles and cameras (the NIFS black echelle, the lens echelles up to the Raman
 echelle, Fujii's compact echelle; Andor and Hamamatsu cameras) are settings files with their

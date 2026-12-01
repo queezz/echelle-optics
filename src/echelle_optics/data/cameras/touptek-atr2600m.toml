@@ -1,0 +1,20 @@
+schema = 1
+id = "touptek-atr2600m"
+name = "ToupTek ATR2600M"
+aliases = ["ATR2600M", "ATR3CMOS26000KMA"]
+maker = "ToupTek"
+model = "ATR2600M (ATR3CMOS26000KMA)"
+width_px = 6224
+height_px = 4168
+pixel_size_um = 3.76
+reader = "astropy.io.fits"
+file_format = "FITS for design-study exposures"
+sensor = "Sony IMX571 monochrome"
+diameter_mm = 80.0
+length_mm = 107.1
+optical_backfocus_mm = 17.5
+
+[[source]]
+cite = "ToupTek ATR2600M user manual, Table 1 and Fig. 10"
+url = "https://www.touptek-astro.com/dl_manual/ATR2600M_en.pdf"
+gives = "sensor sampling, referenced camera body and optical backfocus"

@@ -1,15 +1,16 @@
 # Instruments and Cameras
 
-The lab's echelle spectrometers and their cameras are described in settings files that
+Home and lab spectrometers and their cameras are described in settings files that
 ship with the package. Code that needs an instrument, such as `echelle_spectra` choosing
 how to treat a frame or drawing a layout, reads them from here, not from constants of its
 own.
 
 | Folder | Holds |
 |---|---|
-| `data/instruments/<id>.toml` | one echelle: optics, echelle, cross-disperser, entrance, orders, range, cameras, drawings |
-| `data/cameras/<id>.toml` | one camera: sensor size, pixel pitch, file format, which package reads its frames |
-| `data/drawings/<name>.svg` | drawings of the instruments |
+| `instruments/<id>/<id>.toml` | one design, its family-specific optics, cameras, drawings, sources and open questions |
+| `src/echelle_optics/data/cameras/<id>.toml` | one shared camera record with sensor size, pixel pitch, file format and reader |
+| `instruments/<id>/drawings/` | drawings belonging to that instrument |
+| `releases/<id>/` | dated reports for that instrument |
 
 Every number in a settings file names its source under `[[source]]`. Where the sources
 disagree, the file keeps the disagreement under `[[open]]` instead of choosing one.
@@ -18,6 +19,12 @@ The files are hand-edited TOML; the comments in them are part of the record.
 ---
 
 ## The instruments
+
+The [Takumar 50 mm home design](../../instruments/takumar-50/README.md), id `takumar-50`, is a fiber-fed
+single-order reflection spectrometer. Its record preserves the 600 grooves/mm Hermes
+layout and gives the proposed 900 grooves/mm survey configuration.
+
+### Cross-dispersed echelles
 
 | Id | Instrument | Echelle | Imaging f | Cameras (now first) | Orders |
 |---|---|---|---|---|---|
@@ -39,6 +46,7 @@ writes that his lenses, echelle and camera are the ones Shinohara used.
 | `orca-flash4-v2` | Hamamatsu ORCA-Flash4.0 V2, C11440-22CU | 2048 × 2048, 6.5 µm | `orca-flash` (planned) |
 | `orca-flash4` | Hamamatsu ORCA-Flash4.0, C11440-22C (Camera Link only) | 2048 × 2048, 6.5 µm | `orca-flash` (planned) |
 | `orca-quest` | Hamamatsu ORCA-Quest, C15550-20UP | 4096 × 2304, 4.6 µm | TIFF |
+| `touptek-atr2600m` | ToupTek ATR2600M, IMX571 mono reference for the proposed RisingCam layout | 6224 × 4168, 3.76 µm | FITS when saved as FITS |
 
 The tables above are a summary; the settings files are the record.
 
@@ -50,7 +58,7 @@ The tables above are a summary; the settings files are the record.
 from echelle_optics import list_instruments, load_instrument, load_camera
 
 list_instruments()
-# ['fujii-compact', 'nifs-black', 'raman', 'three-lens', 'two-lens']
+# ['fujii-compact', 'nifs-black', 'raman', 'takumar-50', 'three-lens', 'two-lens']
 
 raman = load_instrument("raman")
 spec = raman.spectrometer()                 # with the camera mounted now
@@ -84,30 +92,38 @@ Drawn to scale from Shinohara's CAD file of the instrument, with the correcting 
 also seen from the side. The prism is drawn as the CAD file has it (a 45° block); the
 theses and the order spacing say 60° (see the file's `[[open]]`).
 
-![NIFS black echelle in plan](../drawings/nifs-echelle-plan.svg)
+![NIFS black echelle in plan](../../instruments/nifs-black/drawings/nifs-echelle-plan.svg)
 
 ### Raman echelle
 
 (a) the Raman set-up, (b) the spectrometer with its crossed slits and the echelle on its
 stray-light box, (c) the orders on the camera.
 
-![Raman echelle](../drawings/raman-spectrometer.svg)
+![Raman echelle](../../instruments/raman/drawings/raman-spectrometer.svg)
 
 ### Fujii's compact echelle, reconstructed in plan
 
 Reconstructed from photographs of the instrument; it no longer exists.
 
-![Fujii's compact echelle in plan](../drawings/fujii-echelle-plan.svg)
+![Fujii's compact echelle in plan](../../instruments/fujii-compact/drawings/fujii-echelle-plan.svg)
 
 ---
 
 ## Adding an instrument or a camera
 
-1. Copy the closest settings file to `data/instruments/<id>.toml` or
-   `data/cameras/<id>.toml`; `id` must equal the file name.
+Version-1 instrument files without a `family` use the echelle model. A file with
+`family = "single-order"` uses the fixed-arm first-order reflection model. To record
+another architecture, set its family (for example `family = "prism"`) and
+`model = "catalog-only"`. Give it an id, name, cameras, drawings and sources.
+Empty lists are valid for cameras and drawings. The loader exposes its settings for
+inspection and reports the model's availability when asked to calculate a spectrum.
+
+1. Copy the closest settings file to `instruments/<id>/<id>.toml` or
+   `src/echelle_optics/data/cameras/<id>.toml`. Match the filename to the id.
 2. Fill what a source states and name the source under `[[source]]`. Leave out what no
    source states; put disagreements under `[[open]]`.
-3. Put a drawing, if there is one, in `data/drawings/` and list it under `drawings`.
+3. Put each drawing in the instrument's `drawings/` folder and list its unique filename
+   under `drawings`. Link the new design from the [instrument index](../../instruments/README.md).
 4. Run the tests: every camera an instrument names must exist, every drawing must belong
    to an instrument, and drawings must not carry machine paths.
 

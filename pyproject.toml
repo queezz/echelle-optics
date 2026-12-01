@@ -52,16 +52,17 @@ Homepage = "https://github.com/queezz/echelle-optics"
 Repository = "https://github.com/queezz/echelle-optics"
 Issues = "https://github.com/queezz/echelle-optics/issues"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["echelle_optics", "echelle_optics.design_data"]
+package-dir = { "" = "src", "echelle_optics.design_data" = "instruments" }
+include-package-data = false
 
 [tool.setuptools.package-data]
 echelle_optics = [
   "data/*.txt",
-  "data/instruments/*.toml",
   "data/cameras/*.toml",
-  "data/drawings/*.svg",
 ]
+"echelle_optics.design_data" = ["*/*.toml", "*/drawings/*.svg"]
 
 [tool.black]
 line-length = 100

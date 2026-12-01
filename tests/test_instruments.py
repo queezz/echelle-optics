@@ -8,6 +8,7 @@ import pytest
 
 from echelle_optics import (
     Camera,
+    CatalogDesign,
     central_wavelength_nm,
     drawing_path,
     lhd_cmos_echelle,
@@ -18,8 +19,15 @@ from echelle_optics import (
 )
 from echelle_optics.instruments import DRAWINGS_DIR
 
-INSTRUMENTS = ["fujii-compact", "nifs-black", "raman", "three-lens", "two-lens"]
-CAMERAS = ["andor-dv435", "andor-zyla-5.5", "orca-flash4", "orca-flash4-v2", "orca-quest"]
+INSTRUMENTS = ["fujii-compact", "nifs-black", "raman", "takumar-50", "three-lens", "two-lens"]
+CAMERAS = [
+    "andor-dv435",
+    "andor-zyla-5.5",
+    "orca-flash4",
+    "orca-flash4-v2",
+    "orca-quest",
+    "touptek-atr2600m",
+]
 
 
 def test_the_lab_instruments_and_cameras_are_listed():
@@ -31,8 +39,9 @@ def test_the_lab_instruments_and_cameras_are_listed():
 def test_every_instrument_loads_with_known_cameras_and_drawings(name):
     inst = load_instrument(name)
     assert inst.id == name
-    assert inst.grooves_per_mm > 0 and 0 < inst.blaze_deg < 90
-    assert inst.focal_length_mm > 0
+    if not isinstance(inst, CatalogDesign):
+        assert inst.grooves_per_mm > 0 and 0 < inst.blaze_deg < 90
+        assert inst.focal_length_mm > 0
     for cam in inst.cameras:
         assert cam in CAMERAS
     for path in inst.drawing_paths():
@@ -115,7 +124,9 @@ def test_open_questions_are_kept():
     assert {"beams", "prism", "camera"} <= topics
 
 
-@pytest.mark.parametrize("path", sorted(DRAWINGS_DIR.glob("*.svg")), ids=lambda p: p.name)
+@pytest.mark.parametrize(
+    "path", sorted(DRAWINGS_DIR.glob("*/drawings/*.svg")), ids=lambda p: p.name
+)
 def test_drawings_are_svg_without_machine_paths(path):
     text = path.read_text(encoding="utf-8")
     assert "<svg" in text
@@ -124,4 +135,8 @@ def test_drawings_are_svg_without_machine_paths(path):
 
 def test_every_drawing_belongs_to_an_instrument():
     used = {d for name in INSTRUMENTS for d in load_instrument(name).drawings}
-    assert used == {p.name for p in DRAWINGS_DIR.glob("*.svg")}
+    paths = list(DRAWINGS_DIR.glob("*/drawings/*.svg"))
+    assert used == {p.name for p in paths}
+    assert len(paths) == len(used), "drawing_path(name) needs unique SVG names"
+    for name in INSTRUMENTS:
+        assert all(p.parent.parent.name == name for p in load_instrument(name).drawing_paths())

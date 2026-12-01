@@ -1,0 +1,3 @@
+*.pdf binary
+# Matplotlib's SVG paths include a space before each line break.
+instruments/takumar-50/drawings/*.svg text eol=lf whitespace=-blank-at-eol

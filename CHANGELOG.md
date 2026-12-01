@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Broaden the instrument catalog to home and lab spectrometers, including records for
+  optical families awaiting a model. Add the Hermes Takumar layout, the IMX571 camera
+  reference and a reproducible visible-survey grating and slit comparison. Include
+  front-rim clipping, a dimensioned bench plan from home CAD, and a printable design study.
+- File instrument records, drawings and design sources together in `instruments/<id>/`.
+  Collect dated design reports in `releases/<id>/`.
+
 ## 0.2.0 (2026-11-26)
 
 - The lab's echelle spectrometers and cameras as settings files, each number with its

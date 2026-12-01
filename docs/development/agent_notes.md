@@ -7,8 +7,9 @@ This page is written for future contributors and AI coding agents working on
 
 ## Repository purpose
 
-`echelle_optics` is a **reusable toolkit for cross-dispersed echelle spectrometer
-modeling and calibration support**. It provides:
+`echelle_optics` catalogs spectrometer designs across optical families and provides
+family-specific numerical models. The Takumar home spectrometer uses finite-pupil
+first-order ray tracing. The cross-dispersed echelle toolkit provides:
 
 1. Echelle diffraction physics (Littrow approximation, dispersion, FSR, order tables)
 2. Instrument profile system — interchangeable geometry and calibration datasets per instrument
@@ -29,7 +30,7 @@ See [Ecosystem](ecosystem.md) for how this package relates to `echelle_spectra`,
 
 | Out of scope | Reason |
 |---|---|
-| Full optical raytrace | Not Zemax, not OSLO — physics is Littrow approximation only |
+| Glass-prescription ray tracing | The single-order model uses ideal lenses and finite apertures |
 | Spectral extraction pipelines | Summing counts along order traces belongs in `echelle_spectra` |
 | Production calibration execution | Full arc-fitting workflows belong in `echelle_spectra` |
 | Real-time instrument control | Hardware layer is entirely separate |
@@ -55,8 +56,9 @@ The LHD CMOS profile is accessed via `lhd_cmos_echelle()` and
 functions and calibration data, reusing all the same physics and rendering code.
 
 Since 0.2.0 the optical description of every lab instrument and camera is a settings
-file: `data/instruments/<id>.toml`, `data/cameras/<id>.toml`, drawings in
-`data/drawings/`, read by `instruments.py` (`load_instrument`, `load_camera`). Each
+file. Instrument records and drawings live in `instruments/<id>/`, shared camera records
+in `src/echelle_optics/data/cameras/`, and finished reports in `releases/<id>/`.
+The Python entry points are `load_instrument` and `load_camera`. Each
 number names its source; disagreements stay under `[[open]]`. Add or correct an
 instrument there, not as a new constant in code. Calibration data stays separate and
 dated. See [Instruments and Cameras](../guide/instruments.md).
@@ -119,6 +121,7 @@ in production analysis and never silently fall back to it.
 | `grating.py` | `EchelleGrating` dataclass, Littrow math, dispersion, FSR | Pixel positions, instrument assembly |
 | `detector.py` | `Detector` dataclass, pixel count, pixel size, mm dimensions | Wavelengths, geometry |
 | `spectrometer.py` | `EchelleSpectrometer`, order table, instrument factory functions | Geometry, rendering, calibration |
+| `single_order.py` | Fixed-arm diffraction, finite pupils, slit imaging | Empirical line profiles |
 | `geometry.py` | Load calibration pattern, fit traces, `y_at(order, x)` | Wavelengths, rendering |
 | `calibration.py` | Load curated wavelength lookup tables, fit/evaluate \(\lambda(x)\) per order | Real-frame centroid fitting, extraction |
 | `synthetic.py` | Combine physics + geometry into 2D images | Physics derivations, calibration fitting |

@@ -1,8 +1,9 @@
-# echelle_optics
+# Spectrometer designs and optics
 
-**echelle_optics** is a lightweight Python toolkit for cross-dispersed echelle spectrometer
-modeling. It covers diffraction physics, order tables, empirical detector geometry, and
-synthetic image generation.
+**echelle_optics** is a design catalog and Python toolkit for spectrometers. Start with
+the [Takumar 50 mm home spectrometer](../instruments/takumar-50/README.md) for a single-exposure visible
+survey, or browse the [instrument folders](../instruments/README.md) and
+[dated design reports](../releases/README.md).
 
 The package is designed for multiple instruments through an interchangeable profile
 system. **LHD CMOS** (Newport 46.1 gr/mm, Andor Zyla 5.5 sCMOS, 304.8 mm) is the
@@ -15,6 +16,7 @@ first implemented profile.
 This package contains:
 
 - Grating dispersion math (Littrow approximation, FSR, linear dispersion)
+- Fixed-arm first-order ray bundles, wavelength-dependent pupil losses and slit sampling
 - Instrument model and per-order tables as pandas DataFrames
 - Empirical curved order traces from real detector calibration data
 - Empirical wavelength lookup-table primitives for pixel-to-wavelength mapping

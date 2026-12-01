@@ -28,13 +28,16 @@ from .grating import (
 )
 from .instruments import (
     Camera,
+    CatalogDesign,
     Instrument,
+    SingleOrderInstrument,
     drawing_path,
     list_cameras,
     list_instruments,
     load_camera,
     load_instrument,
 )
+from .single_order import SingleOrderSpectrometer
 from .spectrometer import EchelleSpectrometer, lhd_cmos_echelle
 from .synthetic import render_echelle_lines, render_white_light
 
@@ -62,7 +65,10 @@ __all__ = [
     "lhd_cmos_echelle",
     # instruments and cameras (settings files)
     "Instrument",
+    "SingleOrderInstrument",
+    "SingleOrderSpectrometer",
     "Camera",
+    "CatalogDesign",
     "list_instruments",
     "load_instrument",
     "list_cameras",

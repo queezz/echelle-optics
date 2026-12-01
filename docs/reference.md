@@ -26,6 +26,10 @@ Instrument model and order table.
 
 ::: echelle_optics.spectrometer
 
+## Single-order reflection spectrometer
+
+::: echelle_optics.single_order
+
 ---
 
 ## Instruments
