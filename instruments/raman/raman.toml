@@ -1,0 +1,91 @@
+# The Raman echelle (Kurosawa 2021), used by Hayashi (2024, 2026) and for the B-N-O film paper.
+# The two-lens layout of Kamebuchi with a 105 mm imaging lens, so that every order lies whole
+# on the sensor and the spectrum is continuous.
+
+schema = 1
+id = "raman"
+name = "Raman echelle"
+aliases = ["Kurosawa-Hayashi Raman echelle", "Kurosawa 2021"]
+status = "in use"
+built_for = "Raman scattering with 405, 532, 638 and 785 nm excitation"
+cameras = ["orca-flash4-v2", "orca-flash4"]  # the V2 took every frame from 2023-12 to 2026-01
+drawings = ["raman-spectrometer.svg"]
+
+[collimator]
+description = "CL1, AI AF Nikkor 180 mm f/2.8D IF-ED; the entrance slit sits on its axis"
+focal_length_mm = 180.0
+f_number = 2.8
+
+[imaging]
+description = "CL2, AF-S Nikkor 105 mm f/1.4E ED: f < 153 mm puts orders 40-83 across the 13 mm sensor, f < 131 mm a whole order along it"
+focal_length_mm = 105.0
+f_number = 1.4
+
+[echelle]
+description = "the echelle of the three-lens echelle, in Littrow"
+grooves_per_mm = 52.67
+blaze_deg = 63.5
+beams_in_plan_deg = 17.2  # design (Kurosawa); see [[open]] "beams"
+
+[cross_disperser]
+description = "the S-TIH1 30 deg prism and the 100 grooves/mm transmission grating of the three-lens echelle; neighbouring orders at least 187 um apart, the slit image 117 um high"
+kind = "prism + transmission grating"
+prism_glass = "S-TIH1"
+prism_apex_deg = 30.0
+grating_grooves_per_mm = 100.0
+
+[entrance]
+description = "slit 100 um wide, 200 um high, on the axis of CL1 (Kurosawa). As it stands now: a single fiber behind two crossed slits in an adapter on CL1."
+slit_width_um = 100.0
+slit_height_um = 200.0
+
+[orders]
+first = 40  # design
+last = 83
+
+[performance]
+range_nm = [401.8, 957.6]  # continuous
+resolution_cm1 = 7.0  # or better
+notes = "Hayashi's camera image holds 30 orders, 42 to 71 (numbered to within one order). The 0th order of the transmission grating falls on the sensor, pixels 1370-1615 of 2048."
+
+[sensor]
+# How a raw frame lies: within an order the wavelength runs along numpy axis 0 of the sensor
+# frame (orders run down the columns). Hayashi's loaders crop and transpose,
+# output = frame[rows, cols].T, giving rows across the orders and columns along dispersion.
+dispersion_axis = 0
+
+[[source]]
+cite = "Kurosawa 2021, master's thesis, chapter 3, Fig. 5 (PDF p. 17, printed p. 11), section 3.3, Table 4"
+gives = "layout, lenses, the choice of 105 mm, cross-disperser spacing, orders, range, resolution"
+
+[[source]]
+cite = "Hayashi 2026, thesis, section 3.4 and Appendix A1"
+gives = "use of the instrument and its 521-673 nm calibration"
+
+[[source]]
+cite = "photographs of the instrument, 2026-11-20, and the drawing of the B-N-O film paper's supplement (Fig. S1)"
+gives = "the instrument as it stands: box 610 x 388 mm inside, 245 mm deep; fiber and crossed slits; echelle ruled face down on a stray-light box with a roof at 26.5 deg"
+
+[[source]]
+cite = "camera frames: TIFF Make/Model and a DCIMG header, 2023-12-18 to 2026-01-13 (orca-flash, docs/camera-identity.md)"
+gives = "the ORCA-Flash4.0 V2, C11440-22CU, S/N 850258, on this instrument"
+
+[[open]]
+topic = "beams"
+text = "The beams at the echelle are 17.2 deg apart in Kurosawa's design, 13.7 deg traced from the 2026 photographs, 12 deg in the drawing and the dispersion model."
+
+[[open]]
+topic = "prism"
+text = "Traced from the photographs, the light meets the prism's entry face 12.7 deg off the normal; the spacing of the orders on the camera image fits about 4 deg."
+
+[[open]]
+topic = "lens"
+text = "Kurosawa's component paragraph prints 180 mm for the imaging lens; its model name and his own calculation say 105 mm."
+
+[[open]]
+topic = "glass"
+text = "Kurosawa's Table 4 prints the third Sellmeier constant of S-TIH1 with the digits of the second (0.242980935). Ohara's value is 1.81313592, which gives the catalogue index."
+
+[[open]]
+topic = "camera"
+text = "Which ORCA-Flash4.0 is mounted now is open: the last V2 frame is from 2026-01-13, and the asset sticker on the camera photographed on 2026-11-20 reads C11440-22C."

@@ -1,0 +1,64 @@
+# Fujii's compact echelle: two gratings and two lenses, no prism. Built by Keisuke Fujii, then
+# assistant professor; the instrument no longer exists and is being reconstructed from
+# photographs (code repository fujii-echelle).
+
+schema = 1
+id = "fujii-compact"
+name = "Fujii compact echelle"
+aliases = ["Fujii's echelle", "fujii"]
+status = "gone; reconstructed from photographs"
+built_for = "the Fulcher band of H2 (600-630 nm) and H-alpha in lab discharges"
+cameras = ["orca-quest"]
+drawings = ["fujii-echelle-plan.svg"]
+
+[collimator]
+description = "60 mm f/2.4 achromat (Edmund #49-357 by the number on the entrance barrel)"
+focal_length_mm = 60.0
+f_number = 2.4
+
+[imaging]
+description = "100 mm f/2.8 lens (Edmund #86-410, C-mount)"
+focal_length_mm = 100.0
+f_number = 2.8
+
+[echelle]
+grooves_per_mm = 31.6
+blaze_deg = 63.9
+ruled_mm = [25, 50]
+
+[cross_disperser]
+description = "reflective grating, 600 grooves/mm, 50 x 50 mm"
+kind = "reflection grating"
+grating_grooves_per_mm = 600.0
+
+[entrance]
+description = "slit 25 um and pinhole 500 um"
+slit_width_um = 25.0
+
+[orders]
+first = 86  # the ten orders used; 44 orders fall on the sensor
+last = 95
+
+[performance]
+range_nm = [600.0, 660.0]  # the part used
+notes = "Order times centre wavelength is 56 840 nm (calculated from the echelle, not measured)."
+
+[[source]]
+cite = "Niihama 2023, master's thesis, section 3.2, Figs. 3.6-3.8 (PDF pp. 16-18)"
+gives = "the instrument, credited to Fujii; parts and use"
+
+[[source]]
+cite = "Hashizuka 2025, master's thesis, section 3.3, Fig. 3.9 (PDF p. 20, printed p. 16)"
+gives = "the same instrument in later use"
+
+[[source]]
+cite = "photographs of May 2025 and the parts register of the fujii-echelle reconstruction"
+gives = "lens and grating part numbers; the plan drawing"
+
+[[open]]
+topic = "collimator"
+text = "Both theses give a 60 mm f/2.4 achromat. The May 2025 barrel reads 'edmund optics 9757' (a 60 mm lens) above 'dia 30mm, focus 150mm VIS-NIR' (a 150 mm lens): the collimator of a given exposure is not settled."
+
+[[open]]
+topic = "geometry"
+text = "The theses give the parts and a perspective drawing, not the angles and distances; the angle between the beams at the echelle and the instrument width are not stated."

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="103.5mm" viewBox="0 0 1120 644">
+  <title>Keisuke Fujii's two-grating echelle, reconstructed in plan</title>
+  <desc>May 2025 photographic configuration, with entrance at left and camera below.
+  Amber arrows follow the optical sequence in Niihama 2023, Fig. 3.6.
+  The rulers constrain projected positions. Beam height and sensor depth are unknown.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 9 5 0 10 2.5 5Z" fill="#ae550c"/>
+    </marker>
+    <style>
+      text { font-family: 'STIX Two Text', 'Times New Roman', serif; font-size: 24px; fill: #1e2d38 }
+      .detail { font-size: 20px; fill: #465663 }
+      .leader { fill: none; stroke: #647480; stroke-width: 1.6 }
+      .dot { fill: #596a76; stroke: white; stroke-width: 1.5 }
+      .metal { fill: #b6bfc5; stroke: #50606c; stroke-width: 1 }
+      .dark { fill: #74838d; stroke: #414f59; stroke-width: 1 }
+      .edge { fill: #cfe3e7; stroke: #54818a; stroke-width: 1 }
+      .rim { fill: #9ba7ae; stroke: #586670; stroke-width: 1 }
+      .fine { fill: none; stroke: #647580; stroke-width: .65 }
+    </style>
+  </defs>
+  <rect width="1120" height="644" fill="white"/>
+  <!-- Plan coordinates (u,v) in approximate mm at the rim plane. -->
+  <g transform="translate(251 489) scale(2 -2)" stroke-linejoin="round">
+    <g id="enclosure">
+      <rect class="rim" x="-7" y="-7" width="349" height="199"/>
+      <rect x="0" y="0" width="335" height="185" fill="#f2f4f4" stroke="#596771"/>
+      <g fill="#65737d">
+        <circle cx="-3.5" cy="-3.5" r="1.5"/><circle cx="338.5" cy="-3.5" r="1.5"/>
+        <circle cx="-3.5" cy="188.5" r="1.5"/><circle cx="338.5" cy="188.5" r="1.5"/>
+      </g>
+    </g>
+    <g id="entrance-assembly">
+      <rect class="dark" x="-80" y="53" width="73" height="35"/>
+      <rect class="metal" x="-82" y="50" width="8" height="41" rx="1"/>
+      <rect class="metal" x="-9" y="43" width="5" height="55"/>
+      <rect class="dark" x="0" y="54" width="81" height="33"/>
+      <rect class="metal" x="52" y="50" width="30" height="41" rx="1"/>
+      <rect class="dark" x="50" y="49.5" width="5" height="42"/>
+      <path class="fine" d="M52 51V90M54 51V90M79 51V90"/>
+    </g>
+    <g id="camera-and-imaging-lens">
+      <!-- The break represents the cropped outer camera envelope. -->
+      <path class="dark" d="M64 -20H172V-57H136L133 -55L128 -59L124 -57H64Z"/>
+      <rect class="metal" x="60" y="-21" width="116" height="6" rx="1"/>
+      <rect class="dark" x="96" y="-15" width="42" height="15"/>
+      <rect class="metal" x="89" y="-7" width="56" height="4"/>
+      <rect class="dark" x="96" y="0" width="42" height="55" rx="1.5"/>
+      <rect class="metal" x="95" y="9" width="44" height="15" rx="1"/>
+      <rect class="metal" x="96" y="40" width="42" height="10" rx="1"/>
+      <path class="fine" d="M97 45H137M97 47H137M97 4H137"/>
+    </g>
+    <g id="echelle-grating" transform="translate(252 71) rotate(-4)">
+      <rect class="dark" x="-31" y="-16" width="62" height="32" rx="1.5"/>
+      <rect x="-24" y="-11" width="48" height="22" fill="#e4d8ad" stroke="#817651"/>
+      <path d="M-21 -11V11M-17 -11V11M-13 -11V11M-9 -11V11M-5 -11V11M-1 -11V11M3 -11V11M7 -11V11M11 -11V11M15 -11V11M19 -11V11M23 -11V11" fill="none" stroke="#968555" stroke-width=".45"/>
+      <path class="dark" d="M-15 16V23L-5 29H21V21H1V16Z"/>
+      <rect class="metal" x="21" y="23" width="29" height="5" rx="1"/>
+      <rect class="dark" x="43" y="21" width="10" height="9" rx="1.5"/>
+      <path class="metal" d="M4 -21H13V19H8V13H4Z"/>
+      <rect class="dark" x="-4" y="-27" width="19" height="6" rx="1"/>
+      <rect class="metal" x="9" y="19" width="6" height="7" rx="1"/>
+    </g>
+    <g id="cross-grating" transform="translate(117 100) rotate(28)">
+      <rect class="dark" x="-28" y="2" width="56" height="12" rx="1.5"/>
+      <rect class="edge" x="-24" y="0" width="48" height="4"/>
+      <rect class="metal" x="-25" y="14" width="5" height="8"/>
+      <rect class="dark" x="-27" y="21" width="9" height="5" rx="1"/>
+      <rect class="metal" x="18" y="14" width="5" height="6"/>
+      <rect class="dark" x="16" y="19" width="9" height="5" rx="1"/>
+    </g>
+    <g id="light-path" fill="none">
+      <path d="M-88 71H252L117 100V-19" stroke="#f1bc54" stroke-width="5.4" opacity=".60"/>
+      <path d="M-88 71H252L117 100V-19" stroke="#ae550c" stroke-width="1"/>
+      <path d="M117 31V23" stroke="#ae550c" stroke-width="1.15" marker-end="url(#arrow)"/>
+      <path d="M174 71H182" stroke="#ae550c" stroke-width="1.15" marker-end="url(#arrow)"/>
+      <path d="M200 82.2L192 83.9" stroke="#ae550c" stroke-width="1.15" marker-end="url(#arrow)"/>
+    </g>
+  </g>
+  <g id="leaders" class="leader">
+    <path d="M277 77V114L363 307"/><path d="M562 77V139L510 258"/>
+    <path d="M884 77V158L794 329"/><path d="M99 409H61V378L90 369"/>
+    <path d="M723 509V471L527 408"/><path d="M336 590H376L397 572"/>
+  </g>
+  <g id="leader-dots" class="dot">
+    <circle cx="363" cy="307" r="3.3"/><circle cx="510" cy="258" r="3.3"/>
+    <circle cx="794" cy="329" r="3.3"/><circle cx="90" cy="369" r="3.3"/>
+    <circle cx="527" cy="408" r="3.3"/><circle cx="397" cy="572" r="3.3"/>
+  </g>
+  <g id="labels">
+    <text x="183" y="24">Entrance collimator</text>
+    <text x="183" y="47" class="detail">150 mm on barrel</text>
+    <text x="183" y="70" class="detail">60 mm by ID and theses</text>
+    <text x="461" y="36">Cross-dispersing grating</text>
+    <text x="461" y="64" class="detail">600 grooves/mm, 13.0° blaze</text>
+    <text x="782" y="36">Echelle grating</text>
+    <text x="782" y="64" class="detail">31.6 grooves/mm, 63.9° blaze</text>
+    <text x="104" y="416">Entrance</text>
+    <text x="30" y="442" class="detail">Slit and pinhole (thesis)</text>
+    <text x="710" y="536">Imaging lens</text>
+    <text x="710" y="563" class="detail">100 mm, f/2.8</text>
+    <text x="67" y="597">Hamamatsu ORCA-Quest</text>
+    <text x="710" y="613" class="detail">Approximate plan scale</text>
+    <path d="M925 609H1025M925 604V614M1025 604V614" fill="none" stroke="#455663" stroke-width="2"/>
+    <text x="975" y="598" text-anchor="middle" class="detail">50 mm</text>
+  </g>
+</svg>

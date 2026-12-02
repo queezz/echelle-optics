@@ -1,0 +1,86 @@
+# The NIFS "black echelle": queezz's mirror echelle at NIFS (LHD).
+# One physical instrument: the body built by Tanaka (2012) with the fore-optics added by
+# Shinohara (2012). Every number names its source in [[source]] below; disagreements between
+# sources are kept under [[open]], not settled by choosing one.
+
+schema = 1
+id = "nifs-black"
+name = "NIFS black echelle"
+aliases = ["black echelle", "black", "LHD CMOS echelle"]
+status = "in use at NIFS"
+built_for = "metal pellet ablation in LHD (Tanaka 2012); two lines of sight through carbon pellet ablation (Shinohara 2012)"
+cameras = ["andor-zyla-5.5", "andor-dv435"]  # the first is the one mounted now
+drawings = ["nifs-echelle-plan.svg"]
+
+[collimator]
+description = "concave mirror Mc, met 3.5 deg off axis (7.0 deg between the beams)"
+focal_length_mm = 304.8
+diameter_mm = 50.8
+
+[imaging]
+description = "concave mirror Mf, met 3.5 deg off axis; light reaches the detector 4.4 deg off its normal"
+focal_length_mm = 304.8
+diameter_mm = 50.8
+
+[echelle]
+description = "Newport echelle, grooves parallel to the plane of the optics, Littrow in the vertical plane"
+grooves_per_mm = 46.1
+blaze_deg = 32.0
+ruled_mm = [52, 52]
+beams_in_plan_deg = 10.0  # 2 epsilon between the incoming and the diffracted beam
+
+[cross_disperser]
+description = "Melles Griot quartz prism, 60 deg, 50.8 mm sides, passed before and after the echelle"
+kind = "prism"
+prism_glass = "quartz"
+prism_apex_deg = 60.0
+passes = 2
+
+[entrance]
+description = "fiber bundle; concave mirror M1 (R 152.4 mm, 1:1 image of the fiber on the slit) and plane mirror M2; slit 25 um; plane mirror M3 (15 mm) to Mc. Tanaka's crossed second slit, 200 um, stood 4 mm behind the entrance slit."
+slit_width_um = 25.0
+
+[orders]
+first = 30
+last = 58
+
+[performance]
+range_nm = [390.0, 770.0]  # Tanaka 2012, with the DV435 CCD
+instrument_width_nm = [0.054, 0.10]  # Th-Ar FWHM from 400 to 760 nm, read from Tanaka's Fig. 14
+notes = "With the Zyla 5.5: 409-801 nm and 0.07-0.08 nm at 600-630 nm (Ishihara et al. 2021); 0.045 nm at 433 nm measured on the BH-paper spectra."
+
+[[source]]
+cite = "Tanaka 2012, master's thesis, sections 2.2-2.4, Fig. 6 (p. 9), Figs. 8-9 (p. 13), Figs. 13-14 (p. 16)"
+gives = "body, mirrors, echelle, prism, DV435-BV CCD, orders 30-58, 390-770 nm, instrument width"
+
+[[source]]
+cite = "Shinohara 2012, bachelor's thesis, section 2.3, Figs. 9 and 13; defence slide 9; CAD file of the instrument"
+gives = "fore-optics M1 and M2 before the slit, two fibers, 415-854 nm, instrument width 0.05-0.13 nm; M1 radius from the CAD file"
+
+[[source]]
+cite = "Ishihara et al. 2021"
+gives = "the Andor Zyla 5.5 on this instrument; 409-801 nm"
+
+[[source]]
+cite = "queezz's echelle record (BN film paper, Echelle-spectrometers/nifs-echelle), 2026-11-23"
+gives = "the plan drawing, to scale from the CAD file; the CAD file checked against the theses"
+
+[[open]]
+topic = "prism"
+text = "The theses give a 60 deg prism with 50.8 mm sides; the CAD file draws a 45 deg block with 50 mm legs. The spacing of the orders on Tanaka's lamp image fits 60 deg (the 45 deg block is 30 % off), so the CAD file's prism and grating are not drawn as they stand. The plan drawing shows the CAD block and says so."
+
+[[open]]
+topic = "orders"
+text = "Tanaka gives orders 30-58. The calibration tables, read with the nominal angles, number them 29-57; a grating tilt of 33.3 deg instead of 32 would make them 30-58."
+
+[[open]]
+topic = "range"
+text = "Shinohara's 854 nm would be order 27, which cannot lie on the CCD with orders 30-58."
+
+[[open]]
+topic = "rotation"
+text = "The measured order patterns are turned 2.2-2.7 deg against the calculated one, by the same angle for every order: the camera or the grating is turned by that much."
+
+[[open]]
+topic = "camera"
+text = "Earlier versions of this package called the sCMOS an Andor Zyla 4.2. Ishihara et al. 2021 and the SIF files' DetectorType (ZYLA-5.5-CL10-S-S) say Zyla 5.5; corrected in 0.2.0."

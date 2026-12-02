@@ -1,0 +1,117 @@
+schema = 1
+id = "takumar-50"
+name = "Takumar 50 mm home spectrometer"
+family = "single-order"
+aliases = ["Takumar", "Hermes Takumar"]
+status = "proposed visible survey configuration"
+cameras = ["touptek-atr2600m"]
+drawings = ["takumar-50-trace.svg", "takumar-50-hardware.svg", "takumar-50-elevation.svg"]
+
+[collimator]
+description = "Takumar 50 mm f/1.4, rear mount faces slit"
+focal_length_mm = 50.0
+f_number = 1.4
+
+[imaging]
+description = "Second Takumar 50 mm f/1.4, rear mount faces detector"
+focal_length_mm = 50.0
+f_number = 1.4
+
+[grating]
+description = "Proposed first-order aluminum reflection grating, Newport 33009FL01-266R"
+grooves_per_mm = 900.0
+blaze_deg = 14.3
+littrow_blaze_nm = 550
+substrate_mm = [25, 25]
+ruled_width_mm = 22.5  # design allowance after mounting; verify on part
+ruled_height_mm = 22.5
+
+[layout]
+center_nm = 553.0
+arm_separation_deg = -45.0  # incidence minus central diffraction angle
+collimator_distance_mm = 115.0  # adds 10 mm to separate the lens saddles
+camera_distance_mm = 70.0       # grating to effective camera pupil plane
+
+[entrance]
+slit_widths_um = [25.0, 50.0]
+fiber_core_um = 100.0       # calculation scenario, uniform circular near field
+fiber_na = 0.22             # in air, filled cone
+
+[hardware]
+# Proposed bench stations refer to the front rim, along each arm from the ruling.
+collimator_front_mm = 97.0
+camera_lens_front_mm = 52.0
+lens_diameter_mm = 62.0
+lens_flange_to_front_mm = 43.0     # rounded envelope for unidentified copies at infinity
+lens_register_mm = 45.46           # M42 x 1 flange to focal plane
+front_clear_diameter_mm = 42.0     # assumed clear diameter inside the 49 mm filter thread
+pupil_recess_range_mm = [10, 30]   # sensitivity bracket, nominal 18 mm
+adapter_diameter_mm = 45.91
+adapter_length_mm = 37.0
+adapter_engagement_mm = 9.0
+archived_camera_length_mm = 103.0
+slit_tube_diameter_mm = 46.0       # round section; separate holder envelope below
+lens_saddle_plan_mm = [70.0, 45.6] # across, along optical axis
+lens_saddle_center_from_front_mm = 27.0
+slit_holder_plan_mm = [70.5, 18.0]
+slit_holder_before_slit_mm = 5.0   # assumed registration of v5 print
+fiber_service_mm = 35.0            # straight take-off behind holder; check installed connector and bend
+grating_holder_plan_mm = [70.0, 8.0]   # allocated behind ruling
+grating_thickness_mm = 6.0
+rear_service_mm = 30.0             # reserved for connectors, verify actual cable bend/vents
+base_edge_mm = 10.0
+saddle_end_diameters_mm = [42.5, 52.5]  # circular seating arcs at the two ends of lens-holder.stl
+saddle_axis_height_mm = 50.0
+saddle_height_mm = 42.0
+pedestal_height_mm = 10.0          # proposed separate pads, same height as the archived rail
+grating_holder_height_mm = 36.5
+lid_margin_mm = 10.0
+
+[survey]
+band_nm = [400.0, 700.0]
+comparison_grooves_per_mm = [600, 900, 1200, 1800]
+min_pupil_fraction = 0.75
+min_sensor_fill = 0.70
+
+[hermes]
+date = "2026-12-01"
+grooves_per_mm = 600
+description = "Fiber, 25 or 50 um slit, matched 50 mm f/1.4 lenses, reflection grating, cooled APS-C RisingCam mono. Original layout is preserved in the design guide."
+
+[[source]]
+cite = "Owner-supplied Hermes layout, 2026-12-01"
+gives = "original optical train, focal lengths, aperture, slit settings, 600 grooves/mm and intended camera family"
+
+[[source]]
+cite = "Home CAD archive, CameraLensSpectrometer/Optomechanics"
+gives = "Takumar-to-RisingCam.ipt and RisingCam-IMX571.ipt support the camera family. The archive's 2023-08-31 FITS frame identifies a separate ASI183MC Pro."
+
+[[source]]
+cite = "Direct sample measurements at infinity, JAPB Super-Takumar 50/1.4 (7 elements and 8 elements) and SMC Takumar 50/1.4. Owner's lens drawing thumbnail shows 61.5 and 43 mm."
+url = "https://japb.net/gear/gear-review-index/ds_pentax-smc-50f14/"
+gives = "measured SMC diameter 61.6 mm and flange-to-front length 41.6 mm; round up for the body envelope. Switches, focus travel and hoods need separate checks."
+
+[[source]]
+cite = "Owner CAD, Drawings/pihti-cad-step/Jobin-Yvon, RisingCam-Takumar.iam.step, Takumar-to-RisingCam.ipt.step, Takumar-to-focal-plane.ipt.step, RisingCam-IMX571.ipt.step"
+gives = "STEP solids in mm: camera 80 x 103; adapter diameter 45.91, length 37, engaged 9 in the assembly; focal-plane tube spans 45.46. Numerical solid/face bounds recorded in the guide."
+
+[[source]]
+cite = "Owner prints, Drawings/CameraLensSpectrometer/3D-prints, lens-holder.stl, SlitHolder v5.stl, GratingHolder.stl, Rail200.stl"
+gives = "mesh bounds in mm: 70 x 45.6 x 42, 70.5 x 18 x 70, 70 x 8 x 36.5, 81 x 200 x 10, respectively. Component placement, service space and front clearance are proposed."
+
+[[source]]
+cite = "Newport 33009FL01-266R and comparison gratings, plane ruled reflection grating catalogue"
+url = "https://www.newport-japan.jp/pdf/Plane%20Ruled%20Reflection%20Gratings_20170524.pdf"
+gives = "catalogue alternatives, substrate sizes, first-order Littrow blaze wavelength and angle"
+
+[[source]]
+cite = "Takumar design study in instruments/takumar-50/README.md"
+gives = "chosen grating, model clear apertures, reference fiber, arm lengths and angles, wavelength band and comparison grid; design inputs pending bench measurements"
+
+[[open]]
+topic = "as-built optics"
+text = "Identify both lens versions, measure pupil positions, clear apertures, actual fiber core/NA and slit dimensions, then measure line widths and spectral response across the field."
+
+[[open]]
+topic = "sensor"
+text = "ATR2600M is a sensor and envelope reference. Confirm the owned camera's model, active ROI, window, flange and optical backfocus."
